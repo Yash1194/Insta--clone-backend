@@ -1,0 +1,104 @@
+const User = require("../models/user.model");
+const crypto = require("crypto");
+const JWT = require("jsonwebtoken");
+
+async function registerController(req, res) {
+    
+
+    const { username, email, password, bio, profilePic } = req.body;
+
+    const isUserAlreadyExist = await User.findOne({
+        $or: [
+            { username },
+            { email }
+        ]
+    });
+
+    if (isUserAlreadyExist) {
+        return res.status(400).json({
+            message:
+                isUserAlreadyExist.email === email
+                    ? "Account already exists with this email."
+                    : "Account already exists with this username."
+        });
+    }
+
+    const hash = crypto.createHash("sha256")
+        .update(password)
+        .digest("hex");
+
+    const user = await User.create({
+        username,
+        email,
+        password: hash,
+        bio,
+        profilePic
+    });
+
+    const token = JWT.sign(
+        { id: user._id },
+        process.env.JWT_SECRET,
+        { expiresIn: "1d" }
+    );
+
+    res.cookie("token", token);
+
+    return res.status(201).json({
+        message: "User created successfully",
+        user: {
+            email: user.email,
+            username: user.username,
+            bio: user.bio,
+            profilePic: user.profilePic
+        }
+    });
+}
+
+async function loginController(req, res)  {
+    const { email,username, password } = req.body;
+
+    const user = await User.findOne({
+        $or: [
+            { username:username },
+            { email:email }
+        ]
+    });
+    if(!user){
+        return res.status(404).json({
+            message: "User not found"
+        });
+
+        
+    }
+    const hash = crypto.createHash("sha256")
+        .update(password)
+        .digest("hex");
+        const isPasswordValid = hash === user.password;
+        if(!isPasswordValid){
+            return res.status(401).json({
+                message:"Invalid password"
+            })
+        }
+        const token = JWT.sign({id:user._id,},process.env.JWT_SECRET,{expiresIn:"1d"})
+        res.cookie("token",token,{})
+        res.status(200).json({
+            message:"Login successful",
+            user:{
+                email:user.email,
+                username:user.username,
+                bio:user.bio,
+                profilePic:user.profilePic
+            }
+        })
+        
+        
+        
+    
+    
+    
+}
+
+module.exports = {
+    registerController,
+    loginController
+}
