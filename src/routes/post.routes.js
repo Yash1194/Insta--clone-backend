@@ -7,4 +7,8 @@ const upload = multer({storage:multer.memoryStorage()})
 
 postRouter.post("/",upload.single("imageUrl"),PostController.createPostController);
 
+postRouter.get("/",PostController.getPostController);
+
+postRouter.get("/details/:postId",PostController.getPostControllerDetails)
+
 module.exports = postRouter;
