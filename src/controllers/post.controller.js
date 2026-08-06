@@ -13,24 +13,7 @@ const imagekit = new ImageKit({
 
 async function createPostController(req,res){
     
-    const token = req.cookies.token
-    if(!token){
-        return res.status(401).json({
-            message: "token is not provided , Unauthorized access"
-        })
-     
-    }
-    let decoded = null;
-
-    try{
-        decoded = jwt.verify(token, process.env.JWT_SECRET);
-        console.log(decoded)
-    }
-    catch(error){
-        return res.status(401).json({
-            message: "token is not valid , Unauthorized access"
-        })
-    }
+    
 
     const file = await imagekit.files.upload({
         file: await toFile(req.file.buffer, 'file'),
@@ -39,7 +22,7 @@ async function createPostController(req,res){
         
     })
     const post = await Post.create({
-        user : decoded.id,
+        user : req.user.id,
         imageUrl : file.url,
         caption : req.body.caption
     })
@@ -53,24 +36,9 @@ async function createPostController(req,res){
 
 async function getPostController(req, res) {
 
-    const token = req.cookies.token;
-    if(!token){
-        return res.status(401).json({
-            message: "token is not provided , Unauthorized access"
-        })
-    }
+    
 
-    let decoded;
-
-    try {
-        decoded = jwt.verify(token, process.env.JWT_SECRET);
-    } catch (err) {
-        return res.status(401).json({
-            message: "Token is not valid, Unauthorized access"
-        });
-    }
-
-    const userId = decoded.id;
+    const userId = req.user.id;
 
     const posts = await postModel.find({
         user: userId
@@ -84,24 +52,8 @@ async function getPostController(req, res) {
 }
 async function getPostControllerDetails(req, res){
 
-    const token = req.cookies.token;
-    if(!token){
-        res.status(401).json({
-            message:"unautherised user"
-        })
-    }
-    let decoded
-    try{
-        decoded = jwt.verify(token,process.env.JWT_SECRET);
-        const userId = decoded.id
 
-        
-    }catch(err){
-        return res.status(401).json({
-            message:"token is not valid , Unauthorized access"
-        });
-    }
-    const userId = decoded.id;
+    const userId = req.user.id;
     const postId = req.params.postId;
     const post = await postModel.findById(postId);
     if(!post){
