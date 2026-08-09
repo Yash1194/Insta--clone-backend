@@ -1,10 +1,8 @@
-// Import jsonwebtoken library to verify JSON Web Tokens (JWT)
 const jwt = require("jsonwebtoken");
 
-// Middleware function to authenticate and identify the logged-in user from cookies
 async function identifyUser(req,res,next){
 
-    // Extract the JWT token from incoming request cookies
+    
     const token = req.cookies.token
     // If no token is provided in cookies, return 401 Unauthorized status
     if(!token){

@@ -5,6 +5,7 @@ const crypto = require("crypto");
 const JWT = require("jsonwebtoken");
 
 const bcrypt = require("bcryptjs");
+const userModel = require("../models/user.model");
 
 
 
@@ -119,9 +120,24 @@ async function loginController(req, res)  {
     
 }
 
+async function getMeController(req,res){
+    const userId = req.user.id;
+    user = await userModel.findById(userId);
+    
+    res.status(200).json({
+        message: "User found",
+        user:{
+            username:user.username,
+            email:user.email,
+            bio:user.bio,
+            profilePic:user.profilePic
+        }
+    })
+}
 
 module.exports = {
     registerController,
-    loginController
+    loginController,
+    getMeController
 }
 
