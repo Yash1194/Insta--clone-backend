@@ -20,7 +20,7 @@ const handleSubmit = async (e) => {
           <input onInput={(e)=>{setUsername(e.target.value)}} type="text" placeholder='username'/>
           <input onInput={(e)=>{setEmail(e.target.value)}} type="email" placeholder='email'/>
           <input onInput={(e)=>{setPassword(e.target.value)}} type="password" placeholder='password'/>
-          <button type='submit'>Register</button>
+          <button className='button primary-button' type='submit'>Register</button>
           <p>Already have an account? <Link className='toggleAuth' to="/login">Login</Link></p>
         </form>
       </div>

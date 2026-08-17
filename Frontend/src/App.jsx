@@ -1,14 +1,16 @@
 import {RouterProvider} from "react-router"
-import AppRoutes from "./AppRoutes.jsx"
+import {router} from "./app.routes.jsx"
 import "./style.scss";
 import { AuthContextProvider } from "./Features/auth/authContext.jsx";
+import "./Features/shared/global.scss"
+import "./Features/shared/button.scss"
 function App() {
 
 
   return (
    
    <AuthContextProvider>
-    <AppRoutes/>
+    <RouterProvider router={router}/>
     </AuthContextProvider>
    
   )
