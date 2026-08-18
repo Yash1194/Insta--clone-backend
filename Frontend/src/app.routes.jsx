@@ -5,14 +5,18 @@ import Register from "./Features/auth/pages/register";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Navigate to="/login" replace />,
+    element: <h1>Welcome to 4 layer  architeture of react</h1>,
   },
   {
     path: "/login",
     element: <Login />,
   },
   {
-    path: "/Register",
+    path: "/register",
     element: <Register />,
   },
+  {
+    path: "/Register",
+    element: <Register />,
+  }
 ]);

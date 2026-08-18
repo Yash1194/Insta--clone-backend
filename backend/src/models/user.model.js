@@ -18,7 +18,8 @@ const userSchema = new mongoose.Schema({
     // Hashed password string
     password: {
         type: String,
-        required: true
+        required: true,
+        select:false
     },
     // Profile picture URL with default fallback avatar image
     profilePic: {
