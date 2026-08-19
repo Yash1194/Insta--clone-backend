@@ -115,12 +115,24 @@ async function createLikeController(req,res){
 }
 
 async function getFeedController(req,res){
-    const post = await postModel.find().populate('user')
+    const user = req.user
+    const post = await Promise.all((await postModel.find().populate('user').lean())
+    .map(async(post)=>{
+        const isLiked = await likeModel.findOne({
+            user:user._id,
+            post:post._id
+            
+    })
+    post.isLiked = !!isLiked;
+    return post;
+    }))
+
     res.status(200).json({
         message:"feed fetched successfully",
         post
     })
 }
+
 module.exports = {
     createPostController,
     getPostController,
