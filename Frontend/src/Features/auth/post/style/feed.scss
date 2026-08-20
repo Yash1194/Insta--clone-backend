@@ -3,12 +3,13 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   background-color: #050608;
   padding: 2rem 1rem;
   box-sizing: border-box;
   color: #ffffff;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  flex-direction: column;
 
   .feed {
     width: 100%;
@@ -93,9 +94,7 @@
             &:hover {
               opacity: 1;
             }
-            .liked{
-                color: #dc2743;
-            }
+
             svg {
               width: 20px;
               height: 20px;
@@ -146,6 +145,14 @@
             svg {
               width: 24px;
               height: 24px;
+              transition: fill 0.2s ease, stroke 0.2s ease;
+
+              &.liked {
+                fill: #ff3040;
+                stroke: #ff3040;
+                color: #ff3040;
+                animation: instaLike 0.45s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+              }
             }
           }
 
@@ -237,5 +244,23 @@
         }
       }
     }
+  }
+}
+
+@keyframes instaLike {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.35);
+  }
+  50% {
+    transform: scale(0.9);
+  }
+  75% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
   }
 }

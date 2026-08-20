@@ -2,7 +2,7 @@ const express = require("express");
 const cookieParser = require("cookie-parser");
 const app = express();
 const cors = require("cors");
-
+const followRouter = require("./routes/follow.routes")
 
 app.use(express.json());
 app.use(cors({
@@ -21,6 +21,6 @@ app.use("/api/auth",authRouter);
 app.use("/api/post",postRouter); 
 
 app.use("/api/user",userRouter);
-
+app.use("/api/follow",followRouter);
 
 module.exports = app;

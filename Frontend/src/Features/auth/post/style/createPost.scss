@@ -1,0 +1,11 @@
+.post-img-label{
+    background: rgb(168, 168, 168);
+    color: #0d0e12;
+    padding-inline: 1rem;
+    padding-block: 0.75rem;
+    border-radius: 10px;
+    cursor: pointer;
+    &:active{
+        scale: 0.95;
+    }
+}

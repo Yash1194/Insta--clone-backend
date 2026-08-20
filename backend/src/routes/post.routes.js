@@ -17,6 +17,9 @@ postRouter.get("/details/:postId",identifyUser,PostController.getPostControllerD
 // POST route to create a new like for a specific post (/api/post/like/:postId)
 postRouter.post("/like/:postId",identifyUser,PostController.createLikeController)
 
+// POST route to create a new unlike for a specific post (/api/post/unlike/:postId)
+postRouter.post("/unlike/:postId",identifyUser,PostController.createUnlikeController)
+
 // GET @ route to get all posts of user it allow only private access 
 postRouter.get("/feed", identifyUser,PostController.getFeedController)
 

@@ -1,8 +1,7 @@
 import "./styles/from.scss"
-import { Link } from 'react-router'
-import { useState } from 'react'
-import {useAuth} from "../Hooks/useAuth"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router"
+import { useState } from "react"
+import { useAuth } from "../Hooks/useAuth"
 
 const Login = ()=> {
   const {user,loading,handleLogin} = useAuth()
@@ -17,20 +16,21 @@ const Login = ()=> {
       )
     }
   
-  async function handleSubmit(e){
-    e.preventDefault()
-    
-    handleLogin(username,password)
-    .then(res=>{
-      
-      navigate("/")
+async function handleSubmit(e) {
+  e.preventDefault();
 
+  try {
+    console.log("LOGIN START");
 
-    
-    })
-    
-   
+    await handleLogin(username, password);
+
+    console.log("NAVIGATING");
+
+    navigate("/");
+  } catch (err) {
+    console.log("LOGIN FAILED:", err);
   }
+}
 
   return (
    

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import Post from '../components/post'
 import '../style/feed.scss'
 import { usePost } from '../hooks/use.post'
-
+import Nav from '../../../shared/components/nav'
 const Feed = () => {
   const { feed, loading, handleGetFeed } = usePost()
 
@@ -10,7 +10,7 @@ const Feed = () => {
     handleGetFeed()
   }, [])
 
-  if (loading) {
+  if (loading && !feed) {
     return (
       <main>
         <h1>feed is Loading...</h1>
@@ -28,6 +28,7 @@ const Feed = () => {
 
   return (
     <main className='feed-page'>
+      <Nav />
       <div className='feed'>
         <div className='posts'>
           {feed.map((post) => (
