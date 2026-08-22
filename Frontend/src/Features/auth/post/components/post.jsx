@@ -2,21 +2,21 @@ import React from 'react'
 import { usePost } from '../hooks/use.post'
 
 
-const Post = ({user, post}) => {
-  const {loading, handleLike,handleUnlike} = usePost()
+const Post = ({ user, post }) => {
+  const { loading, handleLike, handleUnlike } = usePost()
   return (
     <div className="post">
       {/* User Header */}
       <div className='user'>
         <div className='avatar-wrapper'>
-          <img 
-            src={user.profilepic} 
-            alt= " "
+          <img
+            src={user.profilepic}
+            alt=" "
           />
         </div>
         <div className='user-info'>
           <p className='username'>{user.username}</p>
-          
+
         </div>
         <button className='more-btn' aria-label="More options">
           <svg viewBox="0 0 24 24" fill="currentColor">
@@ -29,9 +29,9 @@ const Post = ({user, post}) => {
 
       {/* Main Image */}
       <div className='image'>
-        <img 
+        <img
           src={post.imageUrl}
-          alt="" 
+          alt=""
         />
       </div>
 
@@ -40,14 +40,14 @@ const Post = ({user, post}) => {
         <div className="left-icons">
           <button aria-label="Like">
             <svg
-            
-            className={post.isLiked?"liked":""}
-            onClick={() =>
-  post.isLiked
-    ? handleUnlike(post._id)
-    : handleLike(post._id)
-}
-             viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+
+              className={post.isLiked ? "liked" : ""}
+              onClick={() =>
+                post.isLiked
+                  ? handleUnlike(post._id)
+                  : handleLike(post._id)
+              }
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
             </svg>
           </button>
@@ -74,7 +74,7 @@ const Post = ({user, post}) => {
 
       {/* Likes Count */}
       <div className='likes'>
-        <p>2,482 likes</p>
+        <p>{post.likeCount ?? 0} likes</p>
       </div>
 
       {/* Caption */}

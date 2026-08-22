@@ -61,6 +61,7 @@ async function registerController(req, res) {
     return res.status(201).json({
         message: "User created successfully",
         user: {
+            _id: user._id,
             email: user.email,
             username: user.username,
             bio: user.bio,
@@ -106,6 +107,7 @@ async function loginController(req, res)  {
         res.status(200).json({
             message:"Login successful",
             user:{
+                _id: user._id,
                 email:user.email,
                 username:user.username,
                 bio:user.bio,
@@ -127,6 +129,7 @@ async function getMeController(req,res){
     res.status(200).json({
         message: "User found",
         user:{
+            _id: user._id,
             username:user.username,
             email:user.email,
             bio:user.bio,

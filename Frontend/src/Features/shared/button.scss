@@ -1,18 +1,31 @@
-.button{
-    border: none;
-    outline: none;
-    padding-block: 0.5rem;
-    border-radius: 1rem;
-    background-color: #46ff6e;
-    font-size: large;
-    cursor: pointer;
+.button {
+  border: none;
+  outline: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-    &:primary-button{
-        background-color: rgb(249, 10, 10);
-        color: white;
+  &:hover {
+    background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+  }
 
-    }
-    &:active{
-        transform: scale(0.9);
-    }
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &.primary-button {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+  }
 }

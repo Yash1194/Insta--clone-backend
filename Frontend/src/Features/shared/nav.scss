@@ -1,8 +1,30 @@
-.nav-bar{
-    display: flex;
-    width: 100%;;
-    justify-content: space-between;
-    padding-inline: 18rem;
-    padding-block: 1rem;
-    
+.nav-bar {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.15rem;
+  background-color: #0c1512;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+  margin-bottom: 0.5rem;
+
+  p {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0;
+    background: linear-gradient(45deg, #34d399 0%, #10b981 50%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .button {
+    font-size: 0.82rem;
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+  }
 }

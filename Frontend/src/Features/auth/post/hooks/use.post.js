@@ -44,36 +44,44 @@ export const usePost = () => {
     };
 
     const handleLike = async (postId) => {
-    try {
-        await likePost(postId);
+        try {
+            const data = await likePost(postId);
 
-        setFeed(prev =>
-            prev.map(post =>
-                post._id === postId
-                    ? { ...post, isLiked: true }
-                    : post
-            )
-        );
-    } catch (error) {
-        console.error("LIKE ERROR:", error);
-    }
-};
+            setFeed(prev =>
+                prev ? prev.map(post => {
+                    if (post._id === postId) {
+                        const newCount = (data && typeof data.likeCount === 'number')
+                            ? data.likeCount
+                            : (post.likeCount || 0) + 1;
+                        return { ...post, isLiked: true, likeCount: newCount };
+                    }
+                    return post;
+                }) : prev
+            );
+        } catch (error) {
+            console.error("LIKE ERROR:", error);
+        }
+    };
 
-  const handleUnlike = async (postId) => {
-    try {
-        await unlikePost(postId);
+    const handleUnlike = async (postId) => {
+        try {
+            const data = await unlikePost(postId);
 
-        setFeed(prev =>
-            prev.map(post =>
-                post._id === postId
-                    ? { ...post, isLiked: false }
-                    : post
-            )
-        );
-    } catch (error) {
-        console.error("UNLIKE ERROR:", error);
-    }
-};
+            setFeed(prev =>
+                prev ? prev.map(post => {
+                    if (post._id === postId) {
+                        const newCount = (data && typeof data.likeCount === 'number')
+                            ? data.likeCount
+                            : Math.max(0, (post.likeCount || 0) - 1);
+                        return { ...post, isLiked: false, likeCount: newCount };
+                    }
+                    return post;
+                }) : prev
+            );
+        } catch (error) {
+            console.error("UNLIKE ERROR:", error);
+        }
+    };
     return {
         loading,
         setLoading,

@@ -89,64 +89,85 @@ async function getPostControllerDetails(req, res) {
 }
 
 async function createLikeController(req, res) {
-    const username = req.user.username;
     const postId = req.params.postId;
     const post = await postModel.findById(postId);
 
     if (!post) {
         return res.status(404).json({
             message: "post not found"
-        })
+        });
     }
+
+    const existingLike = await likeModel.findOne({
+        user: req.user._id,
+        post: postId
+    });
+
+    if (existingLike) {
+        return res.status(400).json({
+            message: "you already liked this post"
+        });
+    }
+
     const like = await likeModel.create({
         post: postId,
         user: req.user._id
     });
+
+    const likeCount = await likeModel.countDocuments({ post: postId });
+
     res.status(201).json({
         message: "like created successfully",
-        like
-    })
-}
-async function createUnlikeController(req, res) {
-    const username = req.user.username;
-    const postId = req.params.postId;
-
-const isLiked = await likeModel.findOne({
-    user: req.user._id,
-    post: postId
-});
-
-if (!isLiked) {
-    return res.status(400).json({
-        message: "post not liked"
+        like,
+        likeCount
     });
 }
 
-await likeModel.findOneAndDelete({
-    _id: isLiked._id
-});
+async function createUnlikeController(req, res) {
+    const postId = req.params.postId;
+
+    const isLiked = await likeModel.findOne({
+        user: req.user._id,
+        post: postId
+    });
+
+    if (!isLiked) {
+        return res.status(400).json({
+            message: "post not liked"
+        });
+    }
+
+    await likeModel.findOneAndDelete({
+        _id: isLiked._id
+    });
+
+    const likeCount = await likeModel.countDocuments({ post: postId });
+
     return res.status(200).json({
-        message: "post unliked successfully"
-    })
+        message: "post unliked successfully",
+        likeCount
+    });
 }
 
 async function getFeedController(req, res) {
-    const user = req.user
+    const user = req.user;
     const post = await Promise.all((await postModel.find().populate('user').lean())
         .map(async (post) => {
             const isLiked = await likeModel.findOne({
                 user: user._id,
                 post: post._id
+            });
+            const likeCount = await likeModel.countDocuments({ post: post._id });
 
-            })
             post.isLiked = !!isLiked;
+            post.likeCount = likeCount;
             return post;
-        }))
+        }));
 
     res.status(200).json({
         message: "feed fetched successfully",
         post
-    })
+    });
 }
 
 module.exports = {

@@ -82,11 +82,11 @@ async function unfollowUserController(req, res) {
 
 async function getFollowerController (req,res){
     try {
-        const userId = req.user.id;
+        const userId = req.params.userId;
 
         const followers = await Follow.find({
             followee: userId
-        }).populate("follower", "username profilePicture")
+        }).populate("follower", "username profilePicture profilePic");
 
         return res.status(200).json({
             message: "Followers fetched successfully",
@@ -101,15 +101,15 @@ async function getFollowerController (req,res){
 }
 async function getFolloweeController(req, res) {
     try {
-        const userId = req.user.id;
+        const userId = req.params.userId;
 
         const followee = await Follow.find({
             follower: userId
-        }).populate("followee", "username profilepic");
+        }).populate("followee", "username profilePicture profilePic");
 
         return res.status(200).json({
             message: "Followees fetched successfully",
-            followee
+            followees: followee
         });
 
     } catch (error) {
@@ -122,28 +122,37 @@ async function getFolloweeController(req, res) {
 }
 
 async function getOtherUsersController(req, res) {
-    try{
+    try {
         const currentUserId = req.user.id;
+
         const allUsers = await User.find();
-        const followee = await Follow.find({
+
+        const followees = await Follow.find({
             follower: currentUserId
-        })
-        const followeeIds = followee.map((follow)=>{
-            follow.followee
-        })
-        const otherUsers = allUsers.filter((user)=>{
-            const userId = user.id
-            return(
-                userId !== currentUserId && !followeeIds.includes(userId)
-            )
-        })
+        });
+        const followeeIds = followees.map((follow) => follow.followee);
+
+        const otherUsers = allUsers
+            .filter((user) => {
+                return user._id && currentUserId && user._id.toString() !== currentUserId.toString();
+            })
+            .map((user) => {
+                const isFollowing = followeeIds.some(
+                    (followeeId) => followeeId && user._id && followeeId.toString() === user._id.toString()
+                );
+
+                return {
+                    ...user.toObject(),
+                    isFollowing
+                };
+            });
+
         return res.status(200).json({
-            message:"other user fetched succesfully",
-            users:otherUsers
-        })
-    
-    }
-    catch(error){ 
+            message: "other user fetched successfully",
+            users: otherUsers  
+        });
+
+    } catch (error) {
         console.error("OTHER USER ERROR", error);
 
         return res.status(500).json({
