@@ -10,7 +10,13 @@ const connectDB = require("./src/config/database");
 // Connect to MongoDB database using the environment configuration
 connectDB();
 
-// Start listening for incoming HTTP requests on port 3000
-app.listen(3000, () => {
-    console.log("Server started on port 3000");
-});
+// Export the Express app for serverless deployment
+module.exports = app;
+
+// Start listening for incoming HTTP requests only when run directly (local dev)
+if (require.main === module) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`Server started on port ${PORT}`);
+    });
+}
