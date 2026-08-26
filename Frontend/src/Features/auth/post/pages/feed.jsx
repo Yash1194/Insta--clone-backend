@@ -49,13 +49,16 @@ const Feed = () => {
   if (!feed || feed.length === 0) {
     return (
       <main>
-        <div style={{ display: 'flex', gap: '1rem' }}>
-          <button className="button primary-button" onClick={() => navigate('/login')}>
-            Login
-          </button>
-          <button className="button primary-button" onClick={() => navigate('/register')}>
-            Register
-          </button>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.25rem' }}>
+          <h1>No posts found</h1>
+          <div style={{ display: 'flex', gap: '1rem' }}>
+            <button className="button primary-button" onClick={() => navigate('/login')}>
+              Login
+            </button>
+            <button className="button primary-button" onClick={() => navigate('/register')}>
+              Register
+            </button>
+          </div>
         </div>
       </main>
     )
