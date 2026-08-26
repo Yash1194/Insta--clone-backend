@@ -6,36 +6,42 @@ import {login,register,getMe} from "../services/auth.api"
 
 export function useAuth(){
     const context = useContext(AuthContext);
-    const{user , setUser, loading , setLoading}=context;
+    const { user, setUser, loading, setLoading } = context;
 
     const handleLogin = async (username, password) => {
-    try {
-        setLoading(true);
+        try {
+            setLoading(true);
+            const response = await login(username, password);
+            console.log("LOGIN RESPONSE:", response);
+            setUser(response.user);
+            return response;
+        } catch (err) {
+            console.log("LOGIN ERROR:", err);
+            throw err;
+        } finally {
+            setLoading(false);
+        }
+    };
 
-        const response = await login(username, password);
+    const handleRegister = async (username, email, password) => {
+        try {
+            setLoading(true);
+            const response = await register(username, email, password);
+            console.log("REGISTER RESPONSE:", response);
+            setUser(response.user);
+            return response;
+        } catch (err) {
+            console.log("REGISTER ERROR:", err);
+            throw err;
+        } finally {
+            setLoading(false);
+        }
+    };
 
-        console.log("LOGIN RESPONSE:", response);
-
-        setUser(response.user);
-
-        return response;
-    } catch (err) {
-        console.log("LOGIN ERROR:", err);
-        throw err;
-    } finally {
-        setLoading(false);
-    }
-};
-     const handleRegister = async(username,email,password)=>{
-        setLoading(true);
-       const response = await register(username,email,password)
-       setUser(response.user)
-       setLoading(false)
-    }
-    return{
+    return {
         user,
         loading,
         handleLogin,
         handleRegister
-    }
+    };
 }
