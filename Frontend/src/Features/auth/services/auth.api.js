@@ -27,9 +27,24 @@ async function getMe(){
     try{
         const response = await api.get("/get-me")
         return response.data
-    }
-    catch(err){
+    } catch (err) {
         throw err
     }
 }
-export {register, login,getMe}
+async function updateProfilePic(fileOrUrl) {
+    try {
+        let response;
+        if (typeof fileOrUrl === "string") {
+            response = await api.patch("/profile-pic", { profilePic: fileOrUrl });
+        } else {
+            const formData = new FormData();
+            formData.append("profilePic", fileOrUrl);
+            response = await api.patch("/profile-pic", formData);
+        }
+        return response.data;
+    } catch (err) {
+        throw err;
+    }
+}
+
+export { register, login, getMe, updateProfilePic };

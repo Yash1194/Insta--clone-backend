@@ -72,21 +72,9 @@ return (
           />
           <button
             type="button"
+            className="password-toggle-btn"
             onClick={() => setShowPassword(prev => !prev)}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            style={{
-              position: 'absolute',
-              right: '0.75rem',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              background: 'none',
-              border: 'none',
-              color: '#9ca3af',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              padding: 0
-            }}
           >
             {showPassword ? (
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

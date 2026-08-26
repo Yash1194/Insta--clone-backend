@@ -162,9 +162,59 @@ async function getMeController(req, res) {
     }
 }
 
+async function updateProfilePicController(req, res) {
+    try {
+        const userId = req.user.id || req.user._id;
+        let profilePicUrl = req.body.profilePic;
+
+        if (req.file) {
+            const ImageKit = require("@imagekit/nodejs");
+            const { toFile } = require("@imagekit/nodejs");
+            const imagekit = new ImageKit({
+                privateKey: process.env.IMAGEKIT_PRIVATE_KEY || "key",
+            });
+            const file = await imagekit.files.upload({
+                file: await toFile(req.file.buffer, req.file.originalname || 'profilePic'),
+                fileName: `avatar_${userId}_${Date.now()}`,
+                folder: "profile_pics"
+            });
+            profilePicUrl = file.url;
+        }
+
+        if (!profilePicUrl) {
+            return res.status(400).json({ message: "Please provide a profile picture file or image URL." });
+        }
+
+        const user = await userModel.findByIdAndUpdate(
+            userId,
+            { profilePic: profilePicUrl },
+            { new: true }
+        );
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        return res.status(200).json({
+            message: "Profile picture updated successfully",
+            user: {
+                _id: user._id,
+                username: user.username,
+                email: user.email,
+                bio: user.bio,
+                profilePic: user.profilePic
+            }
+        });
+    } catch (error) {
+        console.error("Update profile pic error:", error);
+        return res.status(500).json({ message: error.message || "Failed to update profile picture" });
+    }
+}
+
 module.exports = {
     registerController,
     loginController,
-    getMeController
+    getMeController,
+    updateProfilePicController
 }
 

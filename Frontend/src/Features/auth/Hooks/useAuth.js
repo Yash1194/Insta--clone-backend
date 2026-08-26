@@ -1,8 +1,7 @@
 import {useContext} from "react"
 import { AuthContext } from "../authContext"
 import axios from "axios";
-import {login,register,getMe} from "../services/auth.api"
-
+import { login, register, getMe, updateProfilePic } from "../services/auth.api"
 
 export function useAuth(){
     const context = useContext(AuthContext);
@@ -38,10 +37,27 @@ export function useAuth(){
         }
     };
 
+    const handleUpdateProfilePic = async (fileOrUrl) => {
+        try {
+            setLoading(true);
+            const response = await updateProfilePic(fileOrUrl);
+            if (response && response.user) {
+                setUser(response.user);
+            }
+            return response;
+        } catch (err) {
+            console.log("UPDATE PROFILE PIC ERROR:", err);
+            throw err;
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return {
         user,
         loading,
         handleLogin,
-        handleRegister
+        handleRegister,
+        handleUpdateProfilePic
     };
 }
