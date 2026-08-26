@@ -5,8 +5,10 @@ import { usePost } from '../hooks/use.post'
 import Nav from '../../../shared/components/nav'
 import { useFollow } from '../../Hooks/useFollow'
 import { useAuth } from '../../Hooks/useAuth'
+import { useNavigate } from 'react-router'
 
 const Feed = () => {
+  const navigate = useNavigate()
   const { feed, loading, handleGetFeed } = usePost()
   const { user: currentUser } = useAuth()
 
@@ -47,7 +49,14 @@ const Feed = () => {
   if (!feed || feed.length === 0) {
     return (
       <main>
-        <h1>No posts found</h1>
+        <div style={{ display: 'flex', gap: '1rem' }}>
+          <button className="button primary-button" onClick={() => navigate('/login')}>
+            Login
+          </button>
+          <button className="button primary-button" onClick={() => navigate('/register')}>
+            Register
+          </button>
+        </div>
       </main>
     )
   }
